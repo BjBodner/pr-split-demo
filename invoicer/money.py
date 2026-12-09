@@ -10,7 +10,7 @@ def to_money(value) -> Decimal:
     return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
 
 
-def fmt_amt(value, currency: str = "USD") -> str:
+def format_money(value, currency: str = "USD") -> str:
     """Format an amount for display, e.g. 1234.5 -> '$1,234.50'."""
     amount = to_money(value)
     sign = "-" if amount < 0 else ""

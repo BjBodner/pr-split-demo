@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
-from .money import fmt_amt, to_money
+from .money import format_money, to_money
 
 
 @dataclass
@@ -22,7 +22,7 @@ class LineItem:
         return to_money(self.unit_price * self.quantity)
 
     def __str__(self) -> str:
-        return f"{self.description} x{self.quantity} @ {fmt_amt(self.unit_price)}"
+        return f"{self.description} x{self.quantity} @ {format_money(self.unit_price)}"
 
 
 @dataclass

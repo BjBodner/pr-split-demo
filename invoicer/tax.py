@@ -5,16 +5,16 @@ from .models import Invoice
 from .money import to_money
 
 
-def tax_amount(invoice: Invoice) -> Decimal:
-    """Tax on the invoice."""
-    return to_money(invoice.subtotal * invoice.tax_pct / 100)
-
-
 def discount_amount(invoice: Invoice) -> Decimal:
-    """Discount taken off the invoice."""
-    return to_money((invoice.subtotal + tax_amount(invoice)) * invoice.discount_pct / 100)
+    """Discount taken off the subtotal."""
+    return to_money(invoice.subtotal * invoice.discount_pct / 100)
+
+
+def tax_amount(invoice: Invoice) -> Decimal:
+    """Tax on the discounted subtotal."""
+    return to_money((invoice.subtotal - discount_amount(invoice)) * invoice.tax_pct / 100)
 
 
 def grand_total(invoice: Invoice) -> Decimal:
     """What the customer pays."""
-    return to_money(invoice.subtotal + tax_amount(invoice) - discount_amount(invoice))
+    return to_money(invoice.subtotal - discount_amount(invoice) + tax_amount(invoice))

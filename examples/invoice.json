@@ -1,0 +1,14 @@
+{
+  "number": "2026-041",
+  "customer": "Northwind Bakery",
+  "issued": "2026-11-20",
+  "due": "2026-12-04",
+  "currency": "USD",
+  "tax_pct": 17,
+  "discount_pct": 10,
+  "items": [
+    {"description": "Website redesign", "quantity": 1, "unit_price": 2400},
+    {"description": "Hosting (12 months)", "quantity": 12, "unit_price": 19.99},
+    {"description": "Logo variations", "quantity": 3, "unit_price": 150}
+  ]
+}

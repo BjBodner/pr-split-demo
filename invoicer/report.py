@@ -3,7 +3,7 @@ from collections import defaultdict
 from decimal import Decimal
 
 from .models import Invoice
-from .money import fmt_amt
+from .money import format_money
 from .tax import grand_total
 
 
@@ -17,6 +17,6 @@ def outstanding_by_customer(invoices: list[Invoice]) -> dict[str, Decimal]:
 
 def summary(invoices: list[Invoice], currency: str = "USD") -> str:
     owed = outstanding_by_customer(invoices)
-    rows = [f"{name:<24}{fmt_amt(total, currency):>14}" for name, total in sorted(owed.items())]
+    rows = [f"{name:<24}{format_money(total, currency):>14}" for name, total in sorted(owed.items())]
     total = sum(owed.values(), Decimal("0"))
-    return "\n".join(rows + ["-" * 38, f"{'Outstanding':<24}{fmt_amt(total, currency):>14}"])
+    return "\n".join(rows + ["-" * 38, f"{'Outstanding':<24}{format_money(total, currency):>14}"])

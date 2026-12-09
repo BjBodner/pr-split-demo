@@ -16,10 +16,10 @@ def render_text(invoice: Invoice) -> str:
         lines.append(f"{left:<34}{format_money(item.total, c):>14}")
     lines.append("-" * WIDTH)
     lines.append(f"{'Subtotal':<34}{format_money(invoice.subtotal, c):>14}")
-    if invoice.tax_pct:
-        lines.append(f"{f'Tax {invoice.tax_pct}%':<34}{format_money(tax_amount(invoice), c):>14}")
     if invoice.discount_pct:
         lines.append(f"{f'Discount {invoice.discount_pct}%':<34}{format_money(-discount_amount(invoice), c):>14}")
+    if invoice.tax_pct:
+        lines.append(f"{f'Tax {invoice.tax_pct}%':<34}{format_money(tax_amount(invoice), c):>14}")
     lines.append(f"{'TOTAL':<34}{format_money(grand_total(invoice), c):>14}")
     if invoice.paid:
         lines.append("PAID".center(WIDTH))
